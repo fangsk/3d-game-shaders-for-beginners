@@ -1,16 +1,12 @@
 {
   "name": "3D Game Shaders For Beginners (Panda3D)",
   "install": "bash .cursor/install.sh",
+  "start": "bash .cursor/start.sh",
   "terminals": [
-    {
-      "name": "xvfb-display",
-      "command": "rm -f /tmp/.X99-lock; exec Xvfb :99 -screen 0 1200x900x24 -ac +extension GLX +render -noreset",
-      "description": "Virtual X11 display :99 used for headless OpenGL rendering (Mesa software / llvmpipe)."
-    },
     {
       "name": "shader-demo",
       "command": "cd demonstration && export DISPLAY=:99 LIBGL_ALWAYS_SOFTWARE=1 GALLIUM_DRIVER=llvmpipe && until DISPLAY=:99 xdpyinfo >/dev/null 2>&1; do echo 'waiting for display :99...'; sleep 1; done && echo 'Display ready; launching demo.' && exec ./3d-game-shaders-for-beginners",
-      "description": "Runs the compiled 3D Game Shaders demo against the virtual display. Rendered output is on display :99."
+      "description": "Runs the compiled 3D Game Shaders demo against the virtual display :99 (Mesa software OpenGL)."
     }
   ]
 }

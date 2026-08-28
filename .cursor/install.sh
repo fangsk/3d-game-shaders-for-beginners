@@ -33,9 +33,7 @@ $SUDO apt-get install -y --no-install-recommends \
   python3-dev \
   libeigen3-dev \
   xvfb \
-  x11-apps \
   x11-utils \
-  xdotool \
   libgl1-mesa-dri \
   libglx-mesa0 \
   libegl1
@@ -87,21 +85,4 @@ g++ \
   -lpthread
 
 echo "==> Build complete: ${DEMO_DIR}/3d-game-shaders-for-beginners"
-
-# Make the headless display + software-GL settings the default for interactive
-# shells so `./3d-game-shaders-for-beginners` just works. Idempotent.
-BASHRC="${HOME}/.bashrc"
-MARKER="# >>> 3d-game-shaders headless display >>>"
-if [ -f "${BASHRC}" ] && ! grep -qF "${MARKER}" "${BASHRC}"; then
-  {
-    echo ""
-    echo "${MARKER}"
-    echo "export DISPLAY=:99"
-    echo "export LIBGL_ALWAYS_SOFTWARE=1"
-    echo "export GALLIUM_DRIVER=llvmpipe"
-    echo "# <<< 3d-game-shaders headless display <<<"
-  } >> "${BASHRC}"
-  echo "==> Added headless display env exports to ${BASHRC}"
-fi
-
 echo "==> Environment setup finished."
