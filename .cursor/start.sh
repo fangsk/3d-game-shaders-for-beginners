@@ -11,11 +11,16 @@ set -euo pipefail
 DISPLAY_NUM=":99"
 LOCK_FILE="/tmp/.X99-lock"
 
+# Cloud Agent VMs often already have a virtual display (VNC) on :99.
+# Reuse it instead of fighting Xvfb for the same display.
+if DISPLAY="${DISPLAY_NUM}" xdpyinfo >/dev/null 2>&1; then
+  echo "Display ${DISPLAY_NUM} is already available."
+  exit 0
+fi
+
 if [ -e "${LOCK_FILE}" ] && pgrep -x Xvfb >/dev/null 2>&1; then
-  if DISPLAY="${DISPLAY_NUM}" xdpyinfo >/dev/null 2>&1; then
-    echo "Xvfb already running on ${DISPLAY_NUM}."
-    exit 0
-  fi
+  echo "Xvfb already running on ${DISPLAY_NUM}."
+  exit 0
 fi
 
 rm -f "${LOCK_FILE}"
